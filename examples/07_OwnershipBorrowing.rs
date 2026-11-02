@@ -8,13 +8,13 @@
 // Descrição.....: Aula: ownership e borrowing — ver GUIA_RUST.md
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 06_OwnershipBorrowing
+// Rode com: cargo run --example 07_OwnershipBorrowing
 
 fn main() {
 
     println!("\n--- Ownership e Referencias e Emprestimos(Borrowing) ---");
 
-    let texto = String::from ("Hello");
+    let texto = String::from ("Hello"); 
     let texto2 = texto;
 
     println!("Texto : {}", texto2);

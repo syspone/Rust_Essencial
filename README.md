@@ -35,7 +35,7 @@ Pré-requisito: [rustup](https://rustup.rs) instalado.
 
 ```bash
 # rodar uma aula específica
-cargo run --example 02_escopo
+cargo run --example 03_escopo
 
 # compilar todos os exemplos de uma vez (bom para checar se nada quebrou)
 cargo build --examples
@@ -51,12 +51,13 @@ No **RustRover**, basta abrir o arquivo do exemplo e clicar no ▶️ ao lado do
 
 | # | Aula | Exemplo | Guia | Status |
 |:-:|---|---|---|:-:|
-| 01 | Variáveis, shadowing, `const` e `static` | [`01_variaveisConst.rs`](examples/01_variaveisConst.rs) | caps. [2](GUIA_RUST.md#2-variáveis), [3](GUIA_RUST.md#3-shadowing), [4](GUIA_RUST.md#4-constantes-e-estáticos) | ✅ |
-| 02 | Escopo e blocos como expressão | [`02_escopo.rs`](examples/02_escopo.rs) | cap. [5](GUIA_RUST.md#5-escopo) | ✅ |
-| 03 | Tipos escalares, inteiros e overflow | [`03_tipos.rs`](examples/03_tipos.rs) | cap. [8](GUIA_RUST.md#8-tipos-escalares-e-compostos) | ✅ |
-| 04 | Tuplas e destructuring | [`04_Destructuring.rs`](examples/04_Destructuring.rs) | cap. [9](GUIA_RUST.md#9-tuplas-e-destructuring) | ✅ |
-| 05 | Arrays, slices e matrizes | [`05_arrays.rs`](examples/05_arrays.rs) | cap. [10](GUIA_RUST.md#10-arrays) | ✅ |
-| 06 | Ownership e borrowing | [`06_OwnershipBorrowing.rs`](examples/06_OwnershipBorrowing.rs) | cap. [11](GUIA_RUST.md#11-ownership-e-borrowing) | ✅ |
+| 01 | Variáveis e shadowing | [`01_variaveis.rs`](examples/01_variaveis.rs) | caps. [2](GUIA_RUST.md#2-variáveis), [3](GUIA_RUST.md#3-shadowing) | ✅ |
+| 02 | Constantes e estáticos (`const` e `static`) | [`02_constantes.rs`](examples/02_constantes.rs) | cap. [4](GUIA_RUST.md#4-constantes-e-estáticos) | ✅ |
+| 03 | Escopo e blocos como expressão | [`03_escopo.rs`](examples/03_escopo.rs) | cap. [5](GUIA_RUST.md#5-escopo) | ✅ |
+| 04 | Tipos escalares, inteiros e overflow | [`04_tipos.rs`](examples/04_tipos.rs) | cap. [8](GUIA_RUST.md#8-tipos-escalares-e-compostos) | ✅ |
+| 05 | Tuplas e destructuring | [`05_Destructuring.rs`](examples/05_Destructuring.rs) | cap. [9](GUIA_RUST.md#9-tuplas-e-destructuring) | ✅ |
+| 06 | Arrays, slices e matrizes | [`06_arrays.rs`](examples/06_arrays.rs) | cap. [10](GUIA_RUST.md#10-arrays) | ✅ |
+| 07 | Ownership e borrowing | [`07_OwnershipBorrowing.rs`](examples/07_OwnershipBorrowing.rs) | cap. [11](GUIA_RUST.md#11-ownership-e-borrowing) | ✅ |
 
 Capítulos transversais do guia: [como rodar](GUIA_RUST.md#1-como-rodar-os-exemplos) ·
 [convenção de nomes](GUIA_RUST.md#6-convenção-de-nomes) ·
@@ -88,12 +89,13 @@ Curso/
 ├── src/
 │   └── main.rs         # binário padrão (Hello, world!)
 └── examples/           # 🧪 uma aula por arquivo, cada um com seu main()
-    ├── 01_variaveisConst.rs
-    ├── 02_escopo.rs
-    ├── 03_tipos.rs
-    ├── 04_Destructuring.rs
-    ├── 05_arrays.rs
-    └── 06_OwnershipBorrowing.rs
+    ├── 01_variaveis.rs
+    ├── 02_constantes.rs
+    ├── 03_escopo.rs
+    ├── 04_tipos.rs
+    ├── 05_Destructuring.rs
+    ├── 06_arrays.rs
+    └── 07_OwnershipBorrowing.rs
 ```
 
 ---

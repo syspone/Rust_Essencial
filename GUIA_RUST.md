@@ -22,12 +22,13 @@ Exemplos por capítulo:
 
 | Capítulos | Arquivo | Comando |
 |---|---|---|
-| 2, 3, 4 | `examples/01_variaveisConst.rs` | `cargo run --example 01_variaveisConst` |
-| 5 | `examples/02_escopo.rs` | `cargo run --example 02_escopo` |
-| 8 | `examples/03_tipos.rs` | `cargo run --example 03_tipos` |
-| 9 | `examples/04_Destructuring.rs` | `cargo run --example 04_Destructuring` |
-| 10 | `examples/05_arrays.rs` | `cargo run --example 05_arrays` |
-| 11 | `examples/06_OwnershipBorrowing.rs` | `cargo run --example 06_OwnershipBorrowing` |
+| 2, 3 | `examples/01_variaveis.rs` | `cargo run --example 01_variaveis` |
+| 4 | `examples/02_constantes.rs` | `cargo run --example 02_constantes` |
+| 5 | `examples/03_escopo.rs` | `cargo run --example 03_escopo` |
+| 8 | `examples/04_tipos.rs` | `cargo run --example 04_tipos` |
+| 9 | `examples/05_Destructuring.rs` | `cargo run --example 05_Destructuring` |
+| 10 | `examples/06_arrays.rs` | `cargo run --example 06_arrays` |
+| 11 | `examples/07_OwnershipBorrowing.rs` | `cargo run --example 07_OwnershipBorrowing` |
 
 ---
 

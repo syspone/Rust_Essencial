@@ -8,7 +8,7 @@
 // Descrição.....: Aula: tipos escalares e compostos — ver GUIA_RUST.md
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 03_tipos
+// Rode com: cargo run --example 04_tipos
 
 use std::mem::size_of;
 

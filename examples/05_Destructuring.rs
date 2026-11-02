@@ -8,7 +8,7 @@
 // Descrição.....: Aula: destructuring de tuplas — ver GUIA_RUST.md
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 04_Destructuring
+// Rode com: cargo run --example 05_Destructuring
 
 fn main() {
     // tupla

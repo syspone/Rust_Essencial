@@ -1,4 +1,13 @@
-// Aula: variáveis e constantes — ver GUIA_RUST.md (seções 2 a 5)
+// =============================================================================
+// Autor.........: Cristian Matias de Souza
+// Cargo/Nível...: Analista de Dados (N3)
+// Empresa.......: syspone
+// Criado em.....: 13/09/2026 10:01
+// Versão........: 1.0
+// -----------------------------------------------------------------------------
+// Descrição.....: Aula: variáveis e constantes — ver GUIA_RUST.md (seções 2 a 5)
+// Dependências..: Rust
+// =============================================================================
 // Rode com: cargo run --example 01_variaveisConst
 
 // ─── Globais: declaradas fora de qualquer função ────────────────────────────

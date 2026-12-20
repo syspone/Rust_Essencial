@@ -17,6 +17,7 @@ o curso avança.
 9. [Tuplas e destructuring](#9-tuplas-e-destructuring)
 10. [Arrays](#10-arrays)
 11. [Ownership e borrowing](#11-ownership-e-borrowing)
+12. [Casting com `as`](#12-casting-com-as)
 
 Exemplos por capítulo:
 
@@ -29,6 +30,7 @@ Exemplos por capítulo:
 | 9 | `examples/05_Destructuring.rs` | `cargo run --example 05_Destructuring` |
 | 10 | `examples/06_arrays.rs` | `cargo run --example 06_arrays` |
 | 11 | `examples/07_OwnershipBorrowing.rs` | `cargo run --example 07_OwnershipBorrowing` |
+| 12 | `examples/08_casting.rs` | `cargo run --example 08_casting` |
 
 ---
 
@@ -682,3 +684,84 @@ função. O porquê do erro falar em *lifetime* fica para o capítulo de lifetim
 | clone | `let b = a.clone();` | sim | cada um altera o seu |
 | empréstimo | `let b = &a;` | sim | não |
 | empréstimo mutável | `let b = &mut a;` | sim, mas sem uso enquanto `b` estiver em uso | sim, por `b` |
+
+---
+
+## 12. Casting com `as`
+
+*Casting* é converter um valor de um tipo numérico para outro. O Rust **nunca faz
+isso sozinho**: misturar tipos é erro de compilação, e a conversão precisa ser
+pedida com `as`.
+
+```rust
+let inteiro = 10;                    // i32 (tipo padrão dos inteiros)
+// let x: f32 = inteiro;             // ERRO E0308: mismatched types
+let x: f32 = inteiro as f32;         // 10.0
+```
+
+A mesma regra vale para contas: `inteiro + 2.5` não compila. Converta um dos lados
+antes (`inteiro as f64 + 2.5`).
+
+### Inteiro → float
+
+```rust
+let n = 10;
+let f = n as f64;                    // 10.0
+```
+
+É seguro para valores comuns. Só números inteiros muito grandes (acima de 2^24 em
+`f32`, ou 2^53 em `f64`) perdem precisão, porque o float não tem dígitos suficientes.
+
+### Float → inteiro: a parte decimal é cortada
+
+```rust
+2.5_f64 as i32                       // 2   (corta, não arredonda)
+2.9_f64 as i32                       // 2
+-2.9_f64 as i32                      // -2  (corta em direção ao zero)
+2.5_f64.round() as i32               // 3   (arredonde antes, se for o caso)
+```
+
+Valores fora do limite do tipo de destino **travam no limite**:
+
+```rust
+300.0_f64 as u8                      // 255 (u8::MAX)
+-5.0_f64 as u8                       // 0   (u8::MIN)
+f64::NAN as i32                      // 0
+```
+
+### Inteiro → inteiro menor: o valor dá a volta
+
+Entre inteiros, `as` guarda só os bits que cabem no tipo menor. Não há aviso nem
+`panic`:
+
+```rust
+300_i32 as u8                        // 44  (300 - 256)
+-1_i32 as u8                         // 255
+```
+
+É o mesmo comportamento do `wrapping_` visto em [Overflow](#overflow). Por isso,
+só use `as` para encolher um inteiro quando tiver certeza de que o valor cabe.
+
+### `char` e `bool`
+
+```rust
+'A' as u8                            // 65  (código do caractere)
+65_u8 as char                        // 'A' (só u8 converte direto para char)
+true as i32                          // 1
+false as i32                         // 0
+```
+
+### Resumo
+
+| De → para | Comportamento | Exemplo |
+|---|---|---|
+| inteiro → float | converte; perde precisão só em números enormes | `10 as f64` → `10.0` |
+| float → inteiro | corta a parte decimal; trava nos limites | `2.9 as i32` → `2` |
+| inteiro → inteiro menor | guarda os bits que cabem (dá a volta) | `300 as u8` → `44` |
+| inteiro → inteiro maior | sempre seguro | `200_u8 as i32` → `200` |
+| `char` ↔ `u8` | código do caractere | `'A' as u8` → `65` |
+| `bool` → inteiro | `true` = 1, `false` = 0 | `true as i32` → `1` |
+
+Quando a conversão pode falhar e você quer saber disso, existe a alternativa
+`u8::try_from(300)`, que devolve um erro em vez de dar a volta. Ela usa `Result`,
+assunto do capítulo de tratamento de erros.

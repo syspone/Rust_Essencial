@@ -7,7 +7,7 @@
 ![Rust](https://img.shields.io/badge/Rust-1.98-orange?logo=rust)
 ![Edition](https://img.shields.io/badge/edition-2024-blue)
 ![IDE](https://img.shields.io/badge/IDE-RustRover-black?logo=jetbrains)
-![Aulas](https://img.shields.io/badge/aulas-6-green)
+![Aulas](https://img.shields.io/badge/aulas-8-green)
 ![Status](https://img.shields.io/badge/status-em%20andamento-yellow)
 
 </div>
@@ -24,8 +24,9 @@ Este projeto acompanha o meu curso de Rust. A ideia é simples:
   tabela comparativa e pegadinha do compilador fica lá, organizada por capítulo.
 - **Este README** é o mapa: mostra onde estou na trilha e como navegar.
 
-> 💡 **Regra da casa:** os exemplos têm só um cabeçalho de duas linhas (aula + comando).
-> A teoria mora no guia, não em comentários espalhados pelo código.
+> 💡 **Regra da casa:** cada exemplo abre com o cabeçalho padrão (autor, data, versão e
+> a descrição `Aula: <tema> — ver GUIA_RUST.md`). A teoria mora no guia, não em
+> comentários espalhados pelo código.
 
 ---
 
@@ -58,6 +59,7 @@ No **RustRover**, basta abrir o arquivo do exemplo e clicar no ▶️ ao lado do
 | 05 | Tuplas e destructuring | [`05_Destructuring.rs`](examples/05_Destructuring.rs) | cap. [9](GUIA_RUST.md#9-tuplas-e-destructuring) | ✅ |
 | 06 | Arrays, slices e matrizes | [`06_arrays.rs`](examples/06_arrays.rs) | cap. [10](GUIA_RUST.md#10-arrays) | ✅ |
 | 07 | Ownership e borrowing | [`07_OwnershipBorrowing.rs`](examples/07_OwnershipBorrowing.rs) | cap. [11](GUIA_RUST.md#11-ownership-e-borrowing) | ✅ |
+| 08 | Casting com `as` | [`08_casting.rs`](examples/08_casting.rs) | cap. [12](GUIA_RUST.md#12-casting-com-as) | ✅ |
 
 Capítulos transversais do guia: [como rodar](GUIA_RUST.md#1-como-rodar-os-exemplos) ·
 [convenção de nomes](GUIA_RUST.md#6-convenção-de-nomes) ·
@@ -67,6 +69,7 @@ Capítulos transversais do guia: [como rodar](GUIA_RUST.md#1-como-rodar-os-exemp
 
 - [x] Ownership, move e `Copy`
 - [x] Referências `&` e `&mut` — as regras do borrow checker
+- [x] Casting entre tipos numéricos com `as`
 - [ ] Funções e retorno de valores
 - [ ] Controle de fluxo: `if`, `loop`, `while`, `for`
 - [ ] `String` × `&str`
@@ -95,18 +98,19 @@ Curso/
     ├── 04_tipos.rs
     ├── 05_Destructuring.rs
     ├── 06_arrays.rs
-    └── 07_OwnershipBorrowing.rs
+    ├── 07_OwnershipBorrowing.rs
+    └── 08_casting.rs
 ```
 
 ---
 
 ## ✍️ Como adicionar uma nova aula
 
-1. Crie `examples/NN_tema.rs` com o cabeçalho padrão:
+1. Crie `examples/NN_tema.rs` (nome em minúsculas, com `_`) e copie o cabeçalho
+   padrão de um exemplo existente, trocando a data e a descrição:
 
    ```rust
-   // Aula: <tema> — ver GUIA_RUST.md
-   // Rode com: cargo run --example NN_tema
+   // Descrição.....: Aula: <tema> — ver GUIA_RUST.md
    ```
 
 2. Escreva o capítulo novo **no final** do [`GUIA_RUST.md`](GUIA_RUST.md) e

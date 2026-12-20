@@ -8,35 +8,32 @@
 // Descrição.....: Aula: ownership e borrowing — ver GUIA_RUST.md
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 07_OwnershipBorrowing
 
 fn main() {
+    {
+        println!("--- 1. 🏠 Ownership (posse) ---");
 
-    println!("\n--- Ownership e Referencias e Emprestimos(Borrowing) ---");
+        let nome = String::from("Cristian"); // `nome` passa a ser dono da String
+        println!("{nome}");
+    } // aqui `nome` sai do escopo e a String é apagada da memória
 
-    let texto = String::from ("Hello"); 
-    let texto2 = texto;
+    // println!("{nome}"); // ❌ erro: `nome` não existe mais aqui
 
-    println!("Texto : {}", texto2);
+    // ******** Exemplo 2: A posse se move (move)
+    println!("--- 2. Posse se (move) ---");
+    let a = String::from("Cristian");
+    let b = a;
+    println!("{b}"); //
+    // println!("{a}"); // ❌ erro: "value borrowed here after move"
 
-    let mut valor = 50;
-    let _referencia = &valor;
-
-    let _referencia_mut = &mut valor;
-
-    //println!( "Referencia : {}", _referencia );
-
-    // Outros exemplos
-
-    /* Borrowing (Copia)*/
-    let a = 1;      // Copy (f64, bool, i32, char)
-    let b = &a;    // O & é o operador de empréstimo (borrow). Ele cria uma referência a "a" em vez de copiar ou mover o valor.
-
-    println!("a: {}, b: {}", a, b);
-
-    /* Ownership (movimento) */
-    let c = String::from("Cristian");
-    let d = c;
-
-    println!("d: {}", d);
+    // ******** Exemplo 3: Passar para uma função também move
+    println!("--- 3. Função também move ---");
+    let s = String::from("olá");
+    imprimir(s); // a posse de `s` foi para a função
+    // println!("{s}"); // ❌ erro: `s` já não é dona de nada
 }
+
+// Função auxiliar do Exemplo 3: recebe a POSSE da String
+fn imprimir(texto: String) {
+    println!("{texto}");
+} // `texto` é apagado aqui, junto com a String

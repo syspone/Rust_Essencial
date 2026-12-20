@@ -8,7 +8,6 @@
 // Descrição.....: Aula: constantes e estáticos — ver GUIA_RUST.md (seção 4)
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 02_constantes
 
 // ─── Globais: declaradas fora de qualquer função ────────────────────────────
 // Tipo obrigatório e nome em SCREAMING_SNAKE_CASE.

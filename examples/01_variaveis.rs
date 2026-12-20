@@ -1,11 +1,11 @@
 // =============================================================================
 // Autor.........: Cristian Matias de Souza
-// Cargo/Nível...: Analista de Dados (N₃)
-// Empresa.......: postpone
+// Cargo/Nível...: Analista de Dados (N3)
+// Empresa.......: syspone
 // Criado em.....: 13/09/2026 10:01
-// Versão........: 1,0
+// Versão........: 1.0
 // -----------------------------------------------------------------------------
-// Descrição.....: Aula: variáveis e shadowing — ver GUIA_RUST.md (secções 2 e 3)
+// Descrição.....: Aula: variáveis e shadowing — ver GUIA_RUST.md (seções 2 e 3)
 // Dependências..: Rust
 // =============================================================================
 
@@ -17,7 +17,7 @@ fn main() {
     let idade = 25;
     println!("Idade: {}", idade);
 
-    // Obs: idade = 26; // erro de compilação: não dá para retribuir sem 'mut'
+    // Obs: idade = 26; // erro de compilação: não dá para reatribuir sem 'mut'
 
     // Exemplo 2. Com 'mut' o valor pode mudar.
     let mut contador = 0;

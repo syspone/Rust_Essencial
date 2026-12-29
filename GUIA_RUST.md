@@ -27,7 +27,7 @@ Exemplos por capítulo:
 | 4 | `examples/02_constantes.rs` | `cargo run --example 02_constantes` |
 | 5 | `examples/03_escopo.rs` | `cargo run --example 03_escopo` |
 | 8 | `examples/04_tipos.rs` | `cargo run --example 04_tipos` |
-| — | `examples/05_controle_fluxo.rs` | `cargo run --example 05_controle_fluxo` |
+| — | `examples/05_controle.rs` | `cargo run --example 05_controle` |
 | 12 | `examples/06_casting.rs` | `cargo run --example 06_casting` |
 | 9 | `examples/07_Destructuring.rs` | `cargo run --example 07_Destructuring` |
 | 10 | `examples/08_arrays.rs` | `cargo run --example 08_arrays` |

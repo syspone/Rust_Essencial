@@ -8,7 +8,6 @@
 // Descrição.....: Aula: tipos escalares e compostos — ver GUIA_RUST.md
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 04_tipos
 
 use std::mem::size_of;
 
@@ -36,6 +35,14 @@ fn main() {
     println!("i128:  {} até {}", i128::MIN, i128::MAX);
     println!("isize: {} até {}", isize::MIN, isize::MAX);
     println!("(Recebem numeros positivos e negativos)\n");
+
+    let inteiro = -50;
+    let positivo = 500;
+    let preco = 19.90;
+    let ativo = true;
+    let letra = 'R';
+
+    println!("{inteiro}, {positivo}, {preco}, {ativo}, {letra}");
 
     // conferindo a fórmula no i8: [-(2^7) até 2^7 - 1]
     let n: u32 = 8;

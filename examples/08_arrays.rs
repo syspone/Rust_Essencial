@@ -8,7 +8,7 @@
 // Descrição.....: Aula: arrays — ver GUIA_RUST.md
 // Dependências..: Rust
 // =============================================================================
-// Rode com: cargo run --example 06_arrays
+// Rode com: cargo run --example 08_arrays
 
 fn main() {
     let numbers = [1, 2, 3, 4, 5];

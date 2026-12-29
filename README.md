@@ -56,10 +56,11 @@ No **RustRover**, basta abrir o arquivo do exemplo e clicar no ▶️ ao lado do
 | 02 | Constantes e estáticos (`const` e `static`) | [`02_constantes.rs`](examples/02_constantes.rs) | cap. [4](GUIA_RUST.md#4-constantes-e-estáticos) | ✅ |
 | 03 | Escopo e blocos como expressão | [`03_escopo.rs`](examples/03_escopo.rs) | cap. [5](GUIA_RUST.md#5-escopo) | ✅ |
 | 04 | Tipos escalares, inteiros e overflow | [`04_tipos.rs`](examples/04_tipos.rs) | cap. [8](GUIA_RUST.md#8-tipos-escalares-e-compostos) | ✅ |
-| 05 | Tuplas e destructuring | [`05_Destructuring.rs`](examples/05_Destructuring.rs) | cap. [9](GUIA_RUST.md#9-tuplas-e-destructuring) | ✅ |
-| 06 | Arrays, slices e matrizes | [`06_arrays.rs`](examples/06_arrays.rs) | cap. [10](GUIA_RUST.md#10-arrays) | ✅ |
-| 07 | Ownership e borrowing | [`07_OwnershipBorrowing.rs`](examples/07_OwnershipBorrowing.rs) | cap. [11](GUIA_RUST.md#11-ownership-e-borrowing) | ✅ |
-| 08 | Casting com `as` | [`08_casting.rs`](examples/08_casting.rs) | cap. [12](GUIA_RUST.md#12-casting-com-as) | ✅ |
+| 05 | Controle de fluxo (`if`, `loop`, `while`, `for`) | [`05_controle_fluxo.rs`](examples/05_controle_fluxo.rs) | — | 🚧 |
+| 06 | Casting com `as` | [`06_casting.rs`](examples/06_casting.rs) | cap. [12](GUIA_RUST.md#12-casting-com-as) | ✅ |
+| 07 | Tuplas e destructuring | [`07_Destructuring.rs`](examples/07_Destructuring.rs) | cap. [9](GUIA_RUST.md#9-tuplas-e-destructuring) | ✅ |
+| 08 | Arrays, slices e matrizes | [`08_arrays.rs`](examples/08_arrays.rs) | cap. [10](GUIA_RUST.md#10-arrays) | ✅ |
+| 09 | Ownership e borrowing | [`09_OwnershipBorrowing.rs`](examples/09_OwnershipBorrowing.rs) | cap. [11](GUIA_RUST.md#11-ownership-e-borrowing) | ✅ |
 
 Capítulos transversais do guia: [como rodar](GUIA_RUST.md#1-como-rodar-os-exemplos) ·
 [convenção de nomes](GUIA_RUST.md#6-convenção-de-nomes) ·
@@ -96,10 +97,11 @@ Curso/
     ├── 02_constantes.rs
     ├── 03_escopo.rs
     ├── 04_tipos.rs
-    ├── 05_Destructuring.rs
-    ├── 06_arrays.rs
-    ├── 07_OwnershipBorrowing.rs
-    └── 08_casting.rs
+    ├── 05_controle_fluxo.rs
+    ├── 06_casting.rs
+    ├── 07_Destructuring.rs
+    ├── 08_arrays.rs
+    └── 09_OwnershipBorrowing.rs
 ```
 
 ---

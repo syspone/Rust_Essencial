@@ -2,75 +2,90 @@
 // Autor.........: Cristian Matias de Souza
 // Cargo/Nível...: Analista de Dados (N3)
 // Empresa.......: syspone
-// Criado em.....: 13/09/2026 10:01
+// Criado em.....: 19/12/2026 22:33
 // Versão........: 1.0
 // -----------------------------------------------------------------------------
-// Descrição.....: Aula: variáveis e shadowing — ver GUIA_RUST.md (seções 2 e 3)
+// Descrição.....: Fundamentos/Variaveis
 // Dependências..: Rust
 // =============================================================================
 
 fn main() {
-    // ─── 1. Variáveis (let) ─────────────────────────────────────────────────
-    println!("--- 1. Variáveis ---");
+    // ═════════════ PARTE A: exemplos (leia e rode) ═════════════
+    // O valor não muda depois de criado.
+    println!("==== Variável imutável: ====");
+    let nome = "Cristian";
+    println!("Nome: {nome}");
 
-    // Exemplo 1. Imutável por padrão; o compilador infere o tipo (aqui, i32).
-    let idade = 25;
-    println!("Idade: {}", idade);
+    // Com 'mut', o valor pode mudar.
+    println!("\n==== Variável mutável: =====");
+    let mut pontos = 10;
+    pontos = pontos + 5;
+    println!("Pontos: {pontos}");
 
-    // Obs: idade = 26; // erro de compilação: não dá para reatribuir sem 'mut'
+    // Você escreve o tipo em vez de deixar o compilador adivinhar.
+    println!("\n==== Tipo Explicito: ====");
+    let preco = 9.90;
+    let em_estoque: bool = false;
+    println!("Preço: R$ {preco:.2} Em estoque:{em_estoque}");
 
-    // Exemplo 2. Com 'mut' o valor pode mudar.
-    let mut contador = 0;
-    contador += 1;
-    contador += 1;
-    println!("Contador: {}", contador);
+    // Um novo 'let' com o mesmo nome cria outra variável.
+    println!("\n==== Shadowing ====");
+    let numero = 5;
+    let numero = numero * 10;
+    println!("Numero: {numero}");
 
-    // Exemplo 3. Tipo explícito (anotação opcional em 'let').
-    let altura: f32 = 1.75;
-    let ativo: bool = true;
-    let letra: char = 'R';
-    let saudacao: &str = "Olá";
-    println!(
-        "Altura: {}  Ativo: {}  Letra: {}  Saudação: {}",
-        altura, ativo, letra, saudacao
-    );
+    // De texto (&str) para número (usize).
+    println!("\n==== Shadowing trocando o tipo ====");
+    let espaco = "     ";
+    let espaco = espaco.len();
+    println!("Espaco: {espaco}");
 
-    // Exemplo 4. Tipo pelo sufixo do número; `_` só separa os milhares para leitura.
-    let grande = 1_000_000u64;
-    let pequeno = 200u8;
-    println!("Grande: {}  Pequeno: {}", grande, pequeno);
+    // Contas não entram nas chaves: calcule antes ou use {} com o valor depois.
+    println!("\n===== Contas na saída: ======");
+    let dobro = pontos * 2;
+    println!("Dobro: {dobro}");
+    println!("Triplo:{}", pontos * 3);
 
-    // Declarar agora e atribuir uma única vez depois (continua imutável).
-    // O literal 1_000 não cabe em u8 (máximo 255), que é o tipo de 'pequeno'; por isso foi reduzido para 100.
-    let resultado: i32;
-    if pequeno > 100 {
-        resultado = 1;
-    } else {
-        resultado = 0;
-    }
-    println!("Resultado: {}", resultado);
 
-    // Prefixo `_` avisa ao compilador que não usar a variável é intencional.
-    let _nao_usada = 99;
+    // ═════════════ PARTE B: exercícios (escreva você) ═════════════
+    // Escreva cada resposta logo abaixo do cabeçalho e rode de novo.
+    // Em todas as saídas, use o nome da variável dentro das chaves: {variavel}.
 
-    // ******* 2. Shadowing **********
-    println!("\n--- 2. Shadowing ---");
+    // B1. Crie uma variável imutável 'cidade' com o nome da sua cidade.
+    //     Saída esperada: Cidade: <sua cidade>
+    println!("\n===== B1. Cidade: ======");
 
-    // Exemplo 5. Um novo 'let' com o mesmo nome cria outra variável — pode até mudar o tipo.
-    let valor = "42"; // &str
-    let valor: i32 = valor.parse().unwrap(); // i32 converte o texto para vários tipos
-    let valor = valor * 2;
-    println!("Valor: {}", valor);
+    // B2. Crie 'copos' começando em 0. Some 1 três vezes, um 'copos += 1' por linha.
+    //     Saída esperada: Copos: 3
+    println!("\n===== B2. Copos: ======");
 
-    // Valor novo, sem aproveitar o antigo
-    let idade = "42"; // &Str
-    println!("1. Texto: {}", idade);
+    // B3. Crie, com o tipo escrito: 'idade' (u8), 'peso' (f32) e 'inicial' (char).
+    //     Imprima as três numa linha só, com o peso em 1 casa decimal ({peso:.1}).
+    //     Dica: char usa aspas simples ('C'); texto usa aspas duplas ("C").
+    println!("\n===== B3. Tipos explícitos: ======");
 
-    let idade = 42; // i32: outra variável com o mesmo nome
-    println!("2. Numero: {}", idade);
+    // B4. Provoque um erro de propósito:
+    //     let fruta = "maçã";
+    //     fruta = "banana";
+    //     Rode, leia a mensagem do compilador (erro E0384) e corrija com 'mut'.
+    println!("\n===== B4. Fruta: ======");
 
-    // Aproveitando o valor antigo
-    let codigo = "42"; // &str
-    let codigo: i32 = codigo.parse().unwrap(); // converte o texto em número
-    println!("3. Código: {}", codigo);
+    // B5. Shadowing: crie 'distancia' = 3 (em km). Sombreie para metros (× 1000).
+    //     Saída esperada: Distância: 3000 metros
+    println!("\n===== B5. Distância: ======");
+
+    // B6. Shadowing trocando o tipo: crie 'ano' = "2026" (texto).
+    //     Sombreie convertendo para i32 com .parse().unwrap() e some 1.
+    //     Saída esperada: Próximo ano: 2027
+    println!("\n===== B6. Ano: ======");
+
+    // B7. Desafio: por que isto NÃO compila, mas o B6 compila?
+    //     let mut texto = "abc";
+    //     texto = texto.len();
+    //     Rode, leia o erro (E0308) e responda num comentário com suas palavras.
+    println!("\n===== B7. Desafio mut × shadowing: ======");
+
+    // B8. Teste: escreva println!("Soma: {pontos + 1}"); e leia o erro.
+    //     Depois corrija do jeito mostrado em "Contas na saída".
+    println!("\n===== B8. Conta dentro das chaves: ======");
 }
